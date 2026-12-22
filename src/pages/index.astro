@@ -1,0 +1,229 @@
+---
+import work from '../data/work.json';
+import media from '../data/media.json';
+import waves from '../data/waves.json';
+import '../styles/site.css';
+
+const links = [
+  ['Video', '#video'], ['Design', '#design'], ['Illustration', '#art'],
+  ['Experience', '#work'], ['Contact', '#contact'],
+];
+// The opening showreel: moving clips cut together with finished posters.
+const reel = [
+  ['cocktail-recipe', 3], ['luxury-watch', 1.8], ['kitchen-story', 3], ['white-clouds', 1.8],
+  ['grahan-village', 3], ['candy-man', 1.8], ['food-menu', 3], ['first-sip', 1.8], ['mountain-sunset', 3],
+].map(([slug, secs]) => {
+  const film = work.edits.find((x) => x.slug === slug);
+  const item = film ?? work.posters.find((x) => x.slug === slug);
+  return { slug, secs, title: item.title, kind: item.kind, film: !!film, still: film ? `img/${slug}-reel.webp` : `img/${slug}.webp` };
+});
+const total = reel.reduce((t, r) => t + r.secs, 0);
+reel.forEach((r, i) => { r.at = reel.slice(0, i).reduce((t, x) => t + x.secs, 0); });
+const wave = (slug) => waves[slug].map((v, i) => `M${i + 0.5} ${50 - v / 2}V${50 + v / 2 + 1}`).join('');
+const pct = (n) => `${((n / total) * 100).toFixed(3)}%`;
+const jobs = [
+  ['Hospitality Minds', 'Apr 2025 – Present', 'Graphic Designer and Video Editor. I create visual content for digital and print, and run on-site photo and video shoots that support brand marketing.'],
+  ['Sai Ashirwad Informatia', 'Apr 2024 – Feb 2025', 'Designed graphics and produced 2D animation for medical education videos, turning complex healthcare topics into clear, easy-to-follow visuals.'],
+  ['Colour Cotes', 'Mar 2023 – Sep 2023', 'Created marketing visuals for an interior design and furniture company, covering promotional material, social media, product visuals and brand assets with a clean, premium look.'],
+  ['Parijat Heights', 'Jul 2022 – Dec 2023', 'Produced real estate content, including social media designs, promotional creatives, video edits and marketing material.'],
+];
+const m = (slug) => media[slug];
+const ar = (slug) => +(m(slug).w / m(slug).h).toFixed(4);
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+// Posters sit in rows whose widths follow each poster's own proportions,
+// so nothing is cropped and every row still ends flush.
+const pairs = [];
+for (let i = 0; i < work.posters.length; i += 2) pairs.push(work.posters.slice(i, i + 2));
+const rows = [];
+for (let i = 0; i < pairs.length; i += 2) rows.push(pairs.slice(i, i + 2));
+const sum = (list) => list.reduce((t, x) => t + ar(x.slug), 0).toFixed(4);
+const about = 'Sail Dhadve is a graphic designer, video editor and videographer with over five years of experience in hospitality, real estate, interiors and healthcare education.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sail Dhadve – Graphic Designer & Video Editor</title>
+  <meta name="description" content={about}>
+  <meta name="theme-color" content="#131313">
+  <meta property="og:title" content="Sail Dhadve – Graphic Designer & Video Editor">
+  <meta property="og:description" content={about}>
+  <meta property="og:image" content="img/share.jpg">
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" as="image" href="img/cocktail-recipe-reel.webp" fetchpriority="high">
+  <style is:inline>
+    @font-face { font-family: 'Host Grotesk'; src: url(fonts/host-grotesk.woff2) format('woff2'); font-weight: 300 800; font-display: swap }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#video">Skip to content</a>
+  <header class="bar">
+    <a class="logo" href="#home">Sail Dhadve</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">{links.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="now">
+        <p class="now-title">{reel[0].title}</p>
+        <p class="now-kind">{reel[0].kind}</p>
+      </div>
+      <div class="title">
+        <h1><span><i>Sail</i></span> <span><i>Dhadve</i></span></h1>
+        <p>Graphic designer, video editor and videographer for hospitality, property and interior brands</p>
+      </div>
+      <div class="program">
+        <button class="monitor" aria-label="Open this piece full screen">
+          {reel.map((r, i) => (
+            <span class:list={['shot', { on: i === 0 }]} data-secs={r.secs} data-title={r.title} data-kind={r.kind} data-open={r.film ? `video/${r.slug}.mp4` : `img/${r.slug}.webp`}>
+              <img src={r.still} alt="" loading={i ? 'lazy' : 'eager'}>
+              {r.film && <video muted playsinline preload="none" data-reel={`video/${r.slug}-reel.mp4`} aria-hidden="true" tabindex="-1"></video>}
+            </span>
+          ))}
+        </button>
+        <div class="transport">
+          <span id="time" aria-hidden="true">00:00:00:00</span>
+          <button id="back" aria-label="Previous cut"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9.500 12z"/></svg></button>
+          <button id="play" aria-label="Play showreel"><svg viewBox="0 0 24 24"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+          <button id="fwd" aria-label="Next cut"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM5 5l9.500 7L5 19z"/></svg></button>
+          <span class="length" aria-hidden="true">{`00:00:${String(Math.floor(total)).padStart(2, '0')}:${String(Math.round((total % 1) * 24)).padStart(2, '0')}`}</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="names" aria-hidden="true"><span>Design</span><span>Film</span><span>Sound</span></div>
+        <div class="track">
+          <div class="ruler" aria-hidden="true" style={`--sec:${pct(1)}`}>
+            {[0, 5, 10, 15, 20].map((n) => <span style={`left:${pct(n)}`}>{time(n)}</span>)}
+          </div>
+          {reel.map((r, i) => (
+            <button class:list={['clip', r.film ? 'film' : 'still']} style={`left:${pct(r.at)};width:${pct(r.secs)}`} aria-label={`Show ${r.title}`} aria-current={i === 0 ? 'true' : undefined}>
+              <b>{r.title}</b>
+              <span style={`background-image:url(img/${r.slug}${r.film ? '-reel' : '-s'}.webp)`}></span>
+            </button>
+          ))}
+          {reel.filter((r) => r.film).map((r) => (
+            <svg class="sound" style={`left:${pct(r.at)};width:${pct(r.secs)}`} viewBox="0 0 72 100" preserveAspectRatio="none" aria-hidden="true"><path d={wave(r.slug)}/></svg>
+          ))}
+          <div class="head-line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark about" id="about">
+      <div class="wrap">
+        <p class="lead">I design and edit visual content that gives brands a clear, consistent look, from a single social post to a finished film.</p>
+        <div class="copy">
+          <p>I have over five years of professional experience across graphic design, video editing and videography, working mainly in Adobe Illustrator, Photoshop and Premiere Pro.</p>
+          <p>My work covers branding, social media visuals, marketing material and video content. I also plan and run photo and video shoots, from the first concept to final delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark show" id="video">
+      <div class="wrap intro"><h2>Video editing</h2><p>Reels, recipe films, travel stories and animation, edited for social media.</p></div>
+      <div class="deck" data-form="layers" role="group" aria-label="Video edits">
+        {work.edits.map((v) => (
+          <a class="tile card" data-group="edits" data-kind={v.kind} data-video data-ar={v.crop ? 0.5624 : ar(v.slug)} data-time={`${v.kind}, ${time(m(v.slug).seconds)}`} href={`video/${v.slug}.mp4`} title={v.title} aria-label={`Play video: ${v.title}`}>
+            <img src={`img/${v.slug}.webp`} alt="" loading="lazy" draggable="false">
+            <video muted loop playsinline preload="none" data-src={`video/${v.slug}-preview.mp4`} aria-hidden="true" tabindex="-1"></video>
+          </a>
+        ))}
+      </div>
+      <div class="wrap controls">
+        <p class="cap"><b></b><span></span></p>
+        <button data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+    </section>
+
+    <section class="dark show" id="footage">
+      <div class="wrap intro"><h2>Videography</h2><p>Walkthroughs of rooms, restaurants, bars and pools, filmed on location.</p></div>
+      <div class="deck" data-form="wall" role="group" aria-label="Videography">
+        {work.footage.map((v) => (
+          <a class="tile card" data-group="footage" data-kind={v.kind} data-video data-ar={v.crop ? 0.5624 : ar(v.slug)} data-time={`${v.kind}, ${time(m(v.slug).seconds)}`} href={`video/${v.slug}.mp4`} title={v.title} aria-label={`Play video: ${v.title}`}>
+            <img src={`img/${v.slug}.webp`} alt="" loading="lazy" draggable="false">
+            <video muted loop playsinline preload="none" data-src={`video/${v.slug}-preview.mp4`} aria-hidden="true" tabindex="-1"></video>
+          </a>
+        ))}
+      </div>
+      <div class="wrap controls">
+        <p class="cap"><b></b><span></span></p>
+        <button data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+    </section>
+
+    <section class="light" id="design">
+      <div class="wrap">
+        <div class="intro"><h2>Graphic design</h2><p>Posters and campaign posts for events, products, resorts and education.</p></div>
+        <div class="posters">
+          {rows.map((row) => (
+            <div class="row">{row.map((pair) => (
+              <div class="pair" style={`flex-grow:${sum(pair)}`}>{pair.map((p) => (
+                <figure style={`flex-grow:${ar(p.slug)}`}>
+                <a class="tile" data-group="posters" data-kind={p.kind} data-ar={ar(p.slug)} href={`img/${p.slug}.webp`} title={p.title} style={`aspect-ratio:${ar(p.slug)}`}>
+                  <img src={`img/${p.slug}-s.webp`} srcset={`img/${p.slug}-s.webp ${m(p.slug).sw}w, img/${p.slug}.webp ${m(p.slug).w}w`} sizes="(max-width:760px) 48vw, 25vw" alt={p.title} width={m(p.slug).w} height={m(p.slug).h} loading="lazy">
+                </a>
+                <figcaption><b>{p.title}</b>{p.kind}</figcaption></figure>
+              ))}</div>
+            ))}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="light show" id="art">
+      <div class="wrap intro"><h2>Illustration</h2><p>Vector portraits and original characters.</p></div>
+      <div class="deck square" data-form="gallery" role="group" aria-label="Illustrations">
+        {work.illustrations.map((p, i) => (
+          <a class="tile card" data-group="art" data-kind={p.kind} data-ground={p.ground} data-ar={ar(p.slug)} data-time={p.kind} href={`img/${p.slug}.webp`} title={p.title}>
+            <img src={`img/${p.slug}.webp`} alt={p.title} loading="lazy" draggable="false">
+          </a>
+        ))}
+      </div>
+      <div class="wrap controls">
+        <p class="cap"><b></b><span></span></p>
+        <button data-dir="-1" aria-label="Previous illustration"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button data-dir="1" aria-label="Next illustration"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+    </section>
+
+    <section class="light" id="work">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <ol class="jobs">
+          {jobs.map(([name, when, what]) => (
+            <li><h3>{name}</h3><p class="when">{when}</p><p>{what}</p></li>
+          ))}
+        </ol>
+        <h2 class="second">Education</h2>
+        <ul class="jobs">
+          <li><h3>Viva College</h3><p class="when">2022 – 2023</p><p>Bachelor of Commerce (B.Com)</p></li>
+          <li><h3>St. Anthony’s High School</h3><p class="when">2017 – 2018</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark" id="contact">
+    <div class="wrap">
+      <div class="intro"><h2>Let’s work together</h2><p>For design, editing or shoot enquiries, email or call me.</p></div>
+      <a class="mail" href="mailto:saildhadve2910@gmail.com">saildhadve2910<wbr>@gmail.com</a>
+      <a class="tel" href="tel:+918530809651">+91 8530809651</a>
+      <p class="end"><span>Sail Dhadve</span><a href="#home">Back to top</a></p>
+    </div>
+  </footer>
+
+  <dialog id="box" aria-label="Work viewer">
+    <div class="view"></div>
+    <p class="note"><b></b><span></span></p>
+    <button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <button class="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button class="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  </dialog>
+  <script>import '../scripts/site.js';</script>
+</body>
+</html>

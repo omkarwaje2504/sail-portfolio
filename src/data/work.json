@@ -1,0 +1,210 @@
+{
+  "posters": [
+    {
+      "slug": "luxury-watch",
+      "source": "graphic-posts-1.jpg",
+      "title": "Luxury Watch",
+      "kind": "Product poster"
+    },
+    {
+      "slug": "white-clouds",
+      "source": "graphic-posts-2.jpg",
+      "title": "White Clouds",
+      "kind": "Film poster"
+    },
+    {
+      "slug": "live-music",
+      "source": "graphic-posts-3.jpg",
+      "title": "Live Music",
+      "kind": "Event poster"
+    },
+    {
+      "slug": "candy-man",
+      "source": "graphic-posts-4.jpg",
+      "title": "Candy Man",
+      "kind": "Concert poster"
+    },
+    {
+      "slug": "fairytale-wedding",
+      "source": "graphic-posts-5.jpg",
+      "title": "West Palm Beach Resort",
+      "kind": "Wedding venue campaign"
+    },
+    {
+      "slug": "first-sip",
+      "source": "graphic-posts-6.jpg",
+      "title": "First Sip",
+      "kind": "Resort social post"
+    },
+    {
+      "slug": "study-in-dubai",
+      "source": "graphic-posts-7.jpg",
+      "title": "Study in Dubai",
+      "kind": "Education campaign"
+    },
+    {
+      "slug": "meghalaya-weather",
+      "source": "graphic-posts-8.jpg",
+      "title": "Meghalaya’s Weather",
+      "kind": "Resort social post"
+    }
+  ],
+  "illustrations": [
+    {
+      "slug": "orange-shades",
+      "source": "illustrations-6.jpg",
+      "title": "Orange Shades",
+      "ground": "#8099a6",
+      "kind": "Vector portrait"
+    },
+    {
+      "slug": "ribbon-girl",
+      "source": "illustrations-1.jpg",
+      "title": "White Cloud",
+      "ground": "#dfe2f3",
+      "kind": "Character illustration"
+    },
+    {
+      "slug": "lilac-hair",
+      "source": "illustrations-4.jpg",
+      "title": "Lilac",
+      "ground": "#c6f1e1",
+      "kind": "Character illustration"
+    },
+    {
+      "slug": "boba-cat",
+      "source": "illustrations-2.jpg",
+      "title": "Boba Cat",
+      "ground": "#d2f9bf",
+      "kind": "Character illustration"
+    },
+    {
+      "slug": "winking-monkey",
+      "source": "illustrations-3.jpg",
+      "title": "Wink",
+      "ground": "#d3f9c0",
+      "kind": "Character illustration"
+    },
+    {
+      "slug": "white-bear",
+      "source": "illustrations-5.jpg",
+      "title": "Soft Bear",
+      "ground": "#cfe3f9",
+      "kind": "Character illustration"
+    }
+  ],
+  "edits": [
+    {
+      "slug": "water-slides",
+      "source": "26ddbafc80ac488674a34ebf8e27a868.mp4",
+      "title": "Water Slides",
+      "kind": "Social media reel"
+    },
+    {
+      "slug": "grahan-village",
+      "source": "111fa8cd8069cf654b85b8e9f82209de.mp4",
+      "title": "Grahan Village",
+      "kind": "Travel reel"
+    },
+    {
+      "slug": "gym",
+      "source": "256d72ab40f3658a5f639d299044fa91.mp4",
+      "title": "Strength Training",
+      "kind": "Fitness reel"
+    },
+    {
+      "slug": "food-menu",
+      "source": "f399390d623e61294b059e45110066c0.mp4",
+      "title": "Food Menu",
+      "kind": "Restaurant promo"
+    },
+    {
+      "slug": "kitchen-story",
+      "source": "a36ab687cd9178b43248b1593a2f4dd9.mp4",
+      "title": "From the Kitchen",
+      "start": 6.5,
+      "kind": "Chef recipe film"
+    },
+    {
+      "slug": "cocktail-recipe",
+      "source": "b00060b3b623b37211d69352e8dcc1c4.mp4",
+      "title": "Behind the Bar",
+      "kind": "Cocktail recipe reel"
+    },
+    {
+      "slug": "mountain-sunset",
+      "source": "3cd298c16abcd9797357805c55ba4166.mp4",
+      "title": "Mountain Sunset",
+      "kind": "Travel reel"
+    },
+    {
+      "slug": "water-park",
+      "source": "634ee25aa87981d2d99182e62ea7a073.mp4",
+      "title": "Pool Day",
+      "crop": "478:470:0:190",
+      "kind": "Social media reel"
+    },
+    {
+      "slug": "explainer-animation",
+      "source": "32279646b38f73c5b173885b13915bfa.mp4",
+      "title": "Cloud 9 Hills Resort",
+      "kind": "2D animation"
+    }
+  ],
+  "footage": [
+    {
+      "slug": "poolside-dining",
+      "source": "7a8bbc535f1e433012f8215528577e06.mp4",
+      "title": "Poolside Dining",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "suite",
+      "source": "f897a3757648100081436d7732dc6a6e.mp4",
+      "title": "The Suite",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "private-dining",
+      "source": "733563e6d4b983f44d38653eb3920097.mp4",
+      "title": "Private Dining",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "infinity-pool",
+      "source": "a6fb8e1ea13f98d62dd09b21e880ee2c.mp4",
+      "title": "Pool Terrace",
+      "kind": "Exterior walkthrough"
+    },
+    {
+      "slug": "lounge",
+      "source": "39a0c56eb74671f88f6a0ec9d616c570.mp4",
+      "title": "The Lounge",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "bar",
+      "source": "e9a59ede52b5936c8bbd5bd1f3fc0fb5.mp4",
+      "title": "The Bar",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "dining-room",
+      "source": "9b51ae37a3bb7cc35a1f60f14beec581.mp4",
+      "title": "Dining Room",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "blue-bedroom",
+      "source": "232b6697f162c67c224998b313a468a2.mp4",
+      "title": "Blue Bedroom",
+      "kind": "Interior walkthrough"
+    },
+    {
+      "slug": "swan-bedroom",
+      "source": "f133dccc04a0cf934bf7792dea3154a5.mp4",
+      "title": "Guest Bedroom",
+      "kind": "Interior walkthrough"
+    }
+  ]
+}

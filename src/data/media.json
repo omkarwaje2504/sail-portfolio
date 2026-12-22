@@ -1,0 +1,162 @@
+{
+  "bar": {
+    "w": 478,
+    "h": 850,
+    "seconds": 4
+  },
+  "blue-bedroom": {
+    "w": 478,
+    "h": 850,
+    "seconds": 4
+  },
+  "boba-cat": {
+    "w": 1080,
+    "h": 1070,
+    "sw": 560
+  },
+  "candy-man": {
+    "w": 1040,
+    "h": 1470,
+    "sw": 560
+  },
+  "cocktail-recipe": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 25
+  },
+  "dining-room": {
+    "w": 478,
+    "h": 850,
+    "seconds": 7
+  },
+  "explainer-animation": {
+    "w": 1280,
+    "h": 720,
+    "seconds": 28
+  },
+  "fairytale-wedding": {
+    "w": 582,
+    "h": 728,
+    "sw": 560
+  },
+  "first-sip": {
+    "w": 582,
+    "h": 728,
+    "sw": 560
+  },
+  "food-menu": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 14
+  },
+  "grahan-village": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 26
+  },
+  "gym": {
+    "w": 406,
+    "h": 720,
+    "seconds": 38
+  },
+  "infinity-pool": {
+    "w": 478,
+    "h": 850,
+    "seconds": 4
+  },
+  "kitchen-story": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 102
+  },
+  "lilac-hair": {
+    "w": 1098,
+    "h": 1088,
+    "sw": 560
+  },
+  "live-music": {
+    "w": 690,
+    "h": 860,
+    "sw": 560
+  },
+  "lounge": {
+    "w": 478,
+    "h": 850,
+    "seconds": 4
+  },
+  "luxury-watch": {
+    "w": 664,
+    "h": 768,
+    "sw": 560
+  },
+  "meghalaya-weather": {
+    "w": 588,
+    "h": 698,
+    "sw": 560
+  },
+  "mountain-sunset": {
+    "w": 720,
+    "h": 1280,
+    "seconds": 35
+  },
+  "orange-shades": {
+    "w": 1098,
+    "h": 1098,
+    "sw": 560
+  },
+  "poolside-dining": {
+    "w": 478,
+    "h": 850,
+    "seconds": 6
+  },
+  "private-dining": {
+    "w": 478,
+    "h": 850,
+    "seconds": 4
+  },
+  "ribbon-girl": {
+    "w": 1080,
+    "h": 1070,
+    "sw": 560
+  },
+  "study-in-dubai": {
+    "w": 582,
+    "h": 676,
+    "sw": 560
+  },
+  "suite": {
+    "w": 478,
+    "h": 850,
+    "seconds": 5
+  },
+  "swan-bedroom": {
+    "w": 478,
+    "h": 850,
+    "seconds": 13
+  },
+  "water-park": {
+    "w": 478,
+    "h": 470,
+    "seconds": 28
+  },
+  "water-slides": {
+    "w": 478,
+    "h": 850,
+    "seconds": 21
+  },
+  "white-bear": {
+    "w": 1080,
+    "h": 1098,
+    "sw": 560
+  },
+  "white-clouds": {
+    "w": 722,
+    "h": 1024,
+    "sw": 560
+  },
+  "winking-monkey": {
+    "w": 1080,
+    "h": 1098,
+    "sw": 560
+  }
+}
