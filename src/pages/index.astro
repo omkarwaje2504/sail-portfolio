@@ -75,6 +75,7 @@ const about = 'Sail Dhadve is a graphic designer, video editor and videographer 
         <h1><span><i>Sail</i></span> <span><i>Dhadve</i></span></h1>
         <p>Graphic designer, video editor and videographer for hospitality, property and interior brands</p>
       </div>
+      <div class="sail"><img src="img/sail.webp" alt="Illustrated portrait of Sail Dhadve, laughing with arms crossed" width="536" height="755" fetchpriority="high"></div>
       <div class="program">
         <button class="monitor" aria-label="Open this piece full screen">
           {reel.map((r, i) => (
@@ -193,16 +194,19 @@ const about = 'Sail Dhadve is a graphic designer, video editor and videographer 
 
     <section class="light" id="work">
       <div class="wrap">
-        <h2>Experience</h2>
-        <ol class="jobs">
-          {jobs.map(([name, when, what]) => (
-            <li><h3>{name}</h3><p class="when">{when}</p><p>{what}</p></li>
+        <div class="intro"><h2>Experience</h2><p>Four teams across hospitality, healthcare education, interiors and real estate.</p></div>
+        <ol class="stack">
+          {jobs.map(([name, when, what], i) => (
+            <li style={`--i:${i}`}>
+              <div class="tab"><h3>{name}</h3><p>{when}</p></div>
+              <div class="sheet"><b aria-hidden="true">{when.match(/\d{4}/)[0]}</b><p>{what}</p></div>
+            </li>
           ))}
         </ol>
-        <h2 class="second">Education</h2>
-        <ul class="jobs">
-          <li><h3>Viva College</h3><p class="when">2022 – 2023</p><p>Bachelor of Commerce (B.Com)</p></li>
-          <li><h3>St. Anthony’s High School</h3><p class="when">2017 – 2018</p></li>
+        <div class="intro second"><h2>Education</h2></div>
+        <ul class="school">
+          <li><b aria-hidden="true">2023</b><div><h3>Viva College</h3><p>Bachelor of Commerce (B.Com)</p><p>2022 – 2023</p></div></li>
+          <li><b aria-hidden="true">2018</b><div><h3>St. Anthony’s High School</h3><p>2017 – 2018</p></div></li>
         </ul>
       </div>
     </section>
@@ -210,9 +214,16 @@ const about = 'Sail Dhadve is a graphic designer, video editor and videographer 
 
   <footer class="dark" id="contact">
     <div class="wrap">
-      <div class="intro"><h2>Let’s work together</h2><p>For design, editing or shoot enquiries, email or call me.</p></div>
-      <a class="mail" href="mailto:saildhadve2910@gmail.com">saildhadve2910<wbr>@gmail.com</a>
-      <a class="tel" href="tel:+918530809651">+91 8530809651</a>
+      <div class="closing">
+        <h2>Thank you</h2>
+        <img src="img/sail-thanks.webp" alt="Illustrated portrait of Sail Dhadve smiling with hands joined in namaste" width="670" height="870" loading="lazy">
+        <span class="outline" aria-hidden="true">Thank you</span>
+      </div>
+      <div class="reach">
+        <p>For design, editing or shoot enquiries, email or call me.</p>
+        <a class="mail" href="mailto:saildhadve2910@gmail.com">saildhadve2910<wbr>@gmail.com</a>
+        <a class="tel" href="tel:+918530809651">+91 8530809651</a>
+      </div>
       <p class="end"><span>Sail Dhadve</span><a href="#home">Back to top</a></p>
     </div>
   </footer>

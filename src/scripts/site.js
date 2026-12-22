@@ -270,6 +270,7 @@ for (const section of $$('.show')) {
   if (!calm) {
     const ease = [0.7, 0, 0.2, 1];
     $$('h1 i').forEach((el, i) => animate(el, { transform: ['translateY(105%)', 'none'] }, { duration: 1, delay: 0.1 + i * 0.1, ease }));
+    animate($('.sail img'), { transform: ['translateY(100%)', 'none'] }, { duration: 1.2, delay: 0.25, ease });
     animate($('.monitor'), { clipPath: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] }, { duration: 1.1, ease });
     $$('.clip, .sound').forEach((c, i) => animate(c, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: 0.6, delay: 0.4 + i * 0.05, ease }));
   }
@@ -295,7 +296,8 @@ if (!calm) {
     });
   };
   reveal($$('.pair .tile'), { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, 0.06, 0.9);
-  reveal($$('.lead, .copy p, .jobs li, .mail, .tel, figcaption'), { opacity: [0, 1] }, 0.08, 0.7);
+  reveal($$('.closing img'), { transform: ['translateY(60%)', 'none'] }, 0, 1.1);
+  reveal($$('.lead, .copy p, .school li, .mail, .tel, figcaption'), { opacity: [0, 1] }, 0.08, 0.7);
 }
 
 /* Viewer: every piece is sized from the live screen height (dvh) */
